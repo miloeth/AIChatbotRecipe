@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vietnamese Kitchen AI - Smart cooking assistant</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #f97316; /* Màu cam chủ đạo */
+            --primary-dark: #ea580c;
+            --text-dark: #1f2937;
+            --text-gray: #4b5563;
+            --bg-light: #fff7ed;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-dark);
+            background-color: white;
+            line-height: 1.6;
+        }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            z-index: 10;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            margin-left: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .btn-nav {
+            background: var(--primary);
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+        }
+        .btn-nav:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 100vh;
+            padding: 0 5%;
+            background: linear-gradient(135deg, #fff7ed 0%, #fff 60%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Hình trang trí nền */
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%);
+            border-radius: 50%;
+            z-index: 0;
+            filter: blur(60px);
+            opacity: 0.6;
+        }
+        .blob-1 { top: -100px; right: -100px; }
+        .blob-2 { bottom: -100px; left: -100px; }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+            z-index: 1;
+            animation: slideInLeft 0.8s ease-out;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: #ffedd5;
+            color: var(--primary-dark);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #111827;
+        }
+        .hero h1 span { color: var(--primary); }
+        
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+        }
+
+        .cta-group { display: flex; gap: 15px; }
+        
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(249, 115, 22, 0.5);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            z-index: 1;
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+     
+        .hero-img-main {
+            width: 450px;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 8px solid white;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+       
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .fc-1 { top: 10%; left: 0; animation: float 5s infinite 1s; }
+        .fc-2 { bottom: 15%; right: 0; animation: float 5s infinite 2s; }
+
+        /* --- FEATURES SECTION --- */
+        .features {
+            padding: 80px 5%;
+            text-align: center;
+        }
+        .section-title { font-size: 2rem; margin-bottom: 50px; }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-item {
+            padding: 30px;
+            border-radius: 20px;
+            transition: 0.3s;
+            border: 1px solid #f3f4f6;
+        }
+        .feature-item:hover {
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            transform: translateY(-5px);
+            border-color: transparent;
+        }
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            background: #fff7ed;
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 20px auto;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: #1f2937;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; padding-top: 100px; text-align: center; }
+            .hero-content { margin-bottom: 50px; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-img-main { width: 300px; height: 300px; }
+            .cta-group { justify-content: center; }
+            .navbar { justify-content: center; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-utensils"></i> VN Kitchen AI
+        </div>
+        <div class="nav-links">
+            <a href="#">About</a>
+            <a href="#">Features</a>
+            <a href="/chat" class="btn-nav">Get started now</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">✨ AI 2.0 Version</span>
+            <h1>Discover Vietnamese <br><span>Cuisine</span> with AI</h1>
+            <p>
+                Smart cooking assistant helps you find recipes for Pho, Banh Mi, and hundreds of delicious dishes in seconds. Search by ingredients you already have in your fridge!
+            </p>
+            <div class="cta-group">
+                <a href="/chat" class="btn-primary">
+                    <i class="fas fa-comments"></i> Chat with AI now
+                </a>
+                <a href="#" style="display:flex; align-items:center; color:var(--text-dark); text-decoration:none; font-weight:600; gap:10px">
+                    <div style="width:40px; height:40px; border-radius:50%; background:white; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(0,0,0,0.1)"><i class="fas fa-play" style="font-size:0.8rem; margin-left:3px"></i></div>
+                    View Demo
+                </a>
+            </div>
+            
+            <div style="margin-top: 40px; display: flex; gap: 40px;">
+                <div>
+                    <h3 style="font-size: 1.5rem; color: var(--text-dark);">{{ recipe_count }}+</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-gray);">Approved recipes</p>
+                </div>
+                <div>
+                    <h3 style="font-size: 1.5rem; color: var(--text-dark);">100%</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-gray);">Free</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img src="/images/phobo.jpg" alt="Phở Bò" class="hero-img-main" onerror="this.src='https://placehold.co/450x450?text=Vietnamese+Food'">
+            
+            <div class="floating-card fc-1">
+                <i class="fas fa-check-circle" style="color:#22c55e"></i>
+                <div>
+                    <div>Standard taste</div>
+                    <div style="font-size:0.7rem; color:#666">Hà Nội, Sài Gòn, Huế...</div>
+                </div>
+            </div>
+            <div class="floating-card fc-2">
+                <i class="fas fa-bolt" style="color:var(--primary)"></i>
+                <div>
+                    <div>Cook quickly</div>
+                    <div style="font-size:0.7rem; color:#666">Suggested dishes < 30 minutes</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2 class="section-title">Why choose Kitchen AI?</h2>
+        <div class="feature-grid">
+            <div class="feature-item">
+                <div class="icon-box"><i class="fas fa-search"></i></div>
+                <h3>Smart Search</h3>
+                <p style="color:#666; font-size:0.95rem">Just enter the name of a dish or ingredient (e.g., "chicken", "beef"), and AI will suggest delicious matches.</p>
+            </div>
+            <div class="feature-item">
+                <div class="icon-box"><i class="fas fa-list-ul"></i></div>
+                <h3>Step-by-step Instructions</h3>
+                <p style="color:#666; font-size:0.95rem">Provides accurate measurements and clear step-by-step cooking instructions.</p>
+            </div>
+            <div class="feature-item">
+                <div class="icon-box"><i class="fas fa-heartbeat"></i></div>
+                <h3>Nutrition & Calories</h3>
+                <p style="color:#666; font-size:0.95rem">Are you on a diet? Ask AI for dishes "under 500 calories" or "healthy".</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2024 Vietnamese Recipe Chatbot. Powered by ANTLR4 & Flask.</p>
+    </footer>
+
+</body>
+</html>
